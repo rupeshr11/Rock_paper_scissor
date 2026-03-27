@@ -3,167 +3,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>rock paper scissors</title>
+  <title>Rock Paper Scissors</title>
+
   <style>
     body{
-      background-color:rgb(25, 25, 25);
+      background-color: rgb(25, 25, 25);
       color: white;
       font-family: Arial;
+      text-align: center;
     }
+
     .title{
       font-size: 30px;
+      font-weight: bold;
     }
+
     .move-icon{
       height: 50px;
     }
 
     .move-button{
-          background-color: transparent;
-          border: 3px solid white;
-          height: 120px;
-          width: 120px;
-          border-radius: 60px;
-          cursor:pointer;
+      background-color: transparent;
+      border: 3px solid white;
+      height: 120px;
+      width: 120px;
+      border-radius: 60px;
+      cursor: pointer;
+      margin: 10px;
     }
+
     .score{
-      margin-top: 60px;
+      margin-top: 40px;
     }
 
     .reset-score-button{
-     background-color: white;
-      border:none;
-      font-size:15px;
-      padding:8px 15px;
+      background-color: white;
+      border: none;
+      font-size: 15px;
+      padding: 8px 15px;
       cursor: pointer;
+      margin-top: 20px;
     }
   </style>
 </head>
+
 <body>
+
   <p class="title">Rock Paper Scissors</p>
-    <button onclick="
-    playgame('rock');
-    " class="move-button"><img src="images/paper-emoji.png" class="move-icon"></button> 
-    <!-- images/ ka mtlb hai ki images folder me dekho -->
 
+  <!-- FIXED BUTTONS -->
+  <button onclick="playgame('rock');" class="move-button">
+    <img src="images/rock-emoji.png" class="move-icon">
+  </button>
 
-  <button onclick="playgame('paper');
-  " class="move-button"><img src="images/paper-emoji.png" class="move-icon"></button>
-  
+  <button onclick="playgame('paper');" class="move-button">
+    <img src="images/paper-emoji.png" class="move-icon">
+  </button>
 
-  <button onclick="playgame('scissors');"
-  class="move-button"><img src="images/scissors-emoji.png" class="move-icon"></button>
+  <button onclick="playgame('scissors');" class="move-button">
+    <img src="images/scissors-emoji.png" class="move-icon">
+  </button>
 
+  <p class="js-result title"></p>
+  <p class="js-moves"></p>
+  <p class="js-score score"></p>
 
-    <p class="js-result title"></p>
+  <button onclick="resetScore();" class="reset-score-button">
+    Reset Score
+  </button>
 
-   <p class="js-moves"></p>
+  <script>
+    let record = JSON.parse(localStorage.getItem('record')) || {
+      won: 0,
+      loose: 0,
+      tie: 0
+    };
 
-    <p class="js-score score" ></p>
-
-    
-    
-    <button onclick="record.won=0,record.loose=0,record.tie=0; localStorage.removeItem('record') ;updatescore();
-    alert(` won ${record.won}, loose ${record.loose}, tie ${record.tie}`)" class="reset-score-button">
-      reset
-
-    </button>
-    <script>
-        let record=JSON.parse(localStorage.getItem('record'))||{
-        won:0,
-        loose:0,
-        tie:0
-      };
-        function updatescore(){
-      document.querySelector('.js-score').innerHTML=`you won: ${record.won}, you lost: ${record.loose}, tie ${record.tie}`;
-        }
-        updatescore();
-     
-function playgame(playermove){
-  
-  const computermove= (pickamove());
-   let result='';
-        
-    if(playermove==='scissors'){
-        if(computermove==='rock'){
-        result='you loose';
-        
-        }
-        else if(computermove==='paper'){
-        result='you won';
-        
-        }
-        else if(computermove==='scissors'){
-        result='tie';
-        
-        }
+    function updatescore(){
+      document.querySelector('.js-score').innerHTML =
+        `You won: ${record.won}, You lost: ${record.loose}, Tie: ${record.tie}`;
     }
-    else if(playermove==='paper'){
-       if(computermove==='rock'){
-       result='you won';
-       
-        }
-       else if(computermove==='paper'){
-       result='tie';
-       
-      }
-      else if(computermove==='scissors'){
-      result='you loose';
-      
-      }
-    }
-    else if(playermove==='rock'){
-          if(computermove==='rock'){
-          result='tie';
-          
-          }
-          else if(computermove==='paper'){
-          result='you loose';
-          
-           }
-          else if(computermove==='scissors'){
-           result='you won';
-          
-          }
-    }
-
-    if(result==='you won'){
-         record.won+=1;
-    }
-    else if(result==='you loose'){
-        record.loose+=1;
-    }
-    else if(result==='tie'){
-      record.tie+=1;
-    }
-
-    localStorage.setItem('record',JSON.stringify(record));
 
     updatescore();
-    document.querySelector('.js-result').innerHTML=result;
 
-    document.querySelector('.js-moves').innerHTML=`you
-    <img src="images/${playermove}-emoji.png" class="move-icon">
-    <img src="images/${computermove}-emoji.png" class="move-icon">computer`;
-}
- 
+    function playgame(playermove){
+      const computermove = pickamove();
+      let result = '';
 
-      function pickamove(){
-
-        const randomnumber=Math.random();
-        let computermove=' ';
-    if(randomnumber>0 && randomnumber<1/3){
-      computermove=('rock');
-    }
-    else if(randomnumber>1/3&&randomnumber<2/3){
-     computermove=('paper')
-    }
-
-  else{
-     computermove=('scissors');
-  }
-        return computermove;
+      if(playermove === 'scissors'){
+        if(computermove === 'rock') result = 'you loose';
+        else if(computermove === 'paper') result = 'you won';
+        else result = 'tie';
       }
-    </script>
-</body>
 
+      else if(playermove === 'paper'){
+        if(computermove === 'rock') result = 'you won';
+        else if(computermove === 'paper') result = 'tie';
+        else result = 'you loose';
+      }
+
+      else if(playermove === 'rock'){
+        if(computermove === 'rock') result = 'tie';
+        else if(computermove === 'paper') result = 'you loose';
+        else result = 'you won';
+      }
+
+      if(result === 'you won') record.won++;
+      else if(result === 'you loose') record.loose++;
+      else record.tie++;
+
+      localStorage.setItem('record', JSON.stringify(record));
+
+      updatescore();
+
+      document.querySelector('.js-result').innerHTML = result;
+
+      document.querySelector('.js-moves').innerHTML = `
+        You
+        <img src="images/${playermove}-emoji.png" class="move-icon">
+        <img src="images/${computermove}-emoji.png" class="move-icon">
+        Computer
+      `;
+    }
+
+    function pickamove(){
+      const randomnumber = Math.random();
+
+      if(randomnumber < 1/3) return 'rock';
+      else if(randomnumber < 2/3) return 'paper';
+      else return 'scissors';
+    }
+
+    function resetScore(){
+      record = { won: 0, loose: 0, tie: 0 };
+      localStorage.removeItem('record');
+      updatescore();
+      alert('Score reset!');
+    }
+  </script>
+
+</body>
 </html>
